@@ -1,0 +1,28 @@
+[package]
+name = "candle-demo"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+cuda = [
+    "candle-core/cuda",
+    "candle-core/cudnn",
+    "candle-nn/cuda",
+    "candle-nn/cudnn",
+]
+mkl = ["candle-core/mkl", "dep:intel-mkl-src", "candle-nn/mkl"]
+
+[dependencies]
+candle-core = "0.9"
+candle-nn = "0.9"
+intel-mkl-src = { version = "0.8.1", optional = true }
+
+[target.'cfg(all(target_os = "macos", target_arch = "aarch64"))'.dependencies]
+candle-core = { version = "0.9", features = ["accelerate", "metal"] }
+candle-nn = { version = "0.9", features = ["accelerate", "metal"] }
+accelerate-src = "0.3.2"
+
+[target.'cfg(all(target_os = "macos", target_arch = "x86_64"))'.dependencies]
+candle-core = { version = "0.9", features = ["accelerate"] }
+candle-nn = { version = "0.9", features = ["accelerate"] }
+accelerate-src = "0.3.2"
